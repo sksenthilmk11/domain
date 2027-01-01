@@ -32,9 +32,7 @@ After DNS propagation:
 HTTPS cannot be activated by repository files alone. Cloudflare DNS and GitHub
 Pages account settings require authenticated access.
 
-The current DNS response is `NXDOMAIN` because the domain has no apex records
-yet. Nameservers currently reference the registrar DNS service
-(`ns.trs-dns.com` and `trs-ops.tucows.com`). Confirm DNS propagation with:
+Confirm DNS propagation with:
 
 ```bash
 dig +short sksenthilmk11.online A

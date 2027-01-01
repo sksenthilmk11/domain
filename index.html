@@ -6,8 +6,12 @@
   <link rel="canonical" href="https://www.sksenthilmk11.online/" />
   <title>www.sksenthilmk11.online</title>
   <script>
-    if (location.protocol !== "https:" || location.hostname !== "www.sksenthilmk11.online") {
-      location.replace("https://www.sksenthilmk11.online/" + location.pathname.replace(/^\/+/, ""));
+    const publicHost = location.hostname === "sksenthilmk11.online" ||
+      location.hostname === "www.sksenthilmk11.online";
+    if (publicHost &&
+      (location.protocol !== "https:" || location.hostname !== "www.sksenthilmk11.online")) {
+      location.replace("https://www.sksenthilmk11.online/" + location.pathname.replace(/^\/+/, "") +
+        location.search + location.hash);
     }
   </script>
   <style>

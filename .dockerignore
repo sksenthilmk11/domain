@@ -1,0 +1,10 @@
+.git
+.github
+.vscode
+.devcontainer
+__pycache__
+*.pyc
+*.ipynb
+server.py
+requirements.txt
+README.md
