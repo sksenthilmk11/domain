@@ -40,6 +40,19 @@ Do not add Email Routing records manually unless Cloudflare's setup page
 specifies different values. Cloudflare Email Routing cannot be activated with
 GitHub credentials or repository files.
 
+Repository automation:
+
+```bash
+export CLOUDFLARE_API_TOKEN="..."
+export CLOUDFLARE_ZONE_ID="..."
+./configure-email-routing.sh sksenthilmk11@gmail.com
+```
+
+The script requires an API token with Zone:Email Routing Rules Edit and
+Zone:DNS Edit permissions. After creating the destination, Cloudflare sends
+the Gmail verification email; routing is not complete until that address is
+verified.
+
 ## Google Workspace email DNS
 
 For a Google Workspace account using `@sksenthilmk11.online`, add these DNS
