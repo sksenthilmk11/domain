@@ -15,6 +15,31 @@ Create these DNS records in Cloudflare:
 | A | `@` | `185.199.111.153` | DNS only |
 | CNAME | `www` | `sksenthilmk11.github.io` | DNS only |
 
+## Cloudflare Email Routing to Gmail
+
+To forward `@sksenthilmk11.online` addresses to
+`sksenthilmk11@gmail.com`:
+
+1. Activate `sksenthilmk11.online` in Cloudflare.
+2. Open **Email > Email Routing** and enable Email Routing.
+3. Add `sksenthilmk11@gmail.com` as a destination address and verify it through
+   the email sent by Cloudflare.
+4. Use catch-all routing, or create rules for the addresses you need.
+5. Forward matching mail to `sksenthilmk11@gmail.com`.
+
+Cloudflare may automatically add these routing records:
+
+| Type | Name | Content | Priority | Proxy |
+|---|---|---|---:|---|
+| MX | `@` | `route1.mx.cloudflare.net` | `10` | DNS only |
+| MX | `@` | `route2.mx.cloudflare.net` | `10` | DNS only |
+| MX | `@` | `route3.mx.cloudflare.net` | `10` | DNS only |
+| TXT | `@` | `v=spf1 include:_spf.mx.cloudflare.net ~all` | - | DNS only |
+
+Do not add Email Routing records manually unless Cloudflare's setup page
+specifies different values. Cloudflare Email Routing cannot be activated with
+GitHub credentials or repository files.
+
 ## Google Workspace email DNS
 
 For a Google Workspace account using `@sksenthilmk11.online`, add these DNS
