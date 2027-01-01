@@ -1,7 +1,7 @@
-# sksenthilmk11.online
+# www.sksenthilmk11.online
 
 This repository is configured for GitHub Pages at
-`https://sksenthilmk11.online`.
+`https://www.sksenthilmk11.online`.
 
 ## Cloudflare DNS records
 
@@ -25,7 +25,7 @@ After DNS propagation:
 3. Add the four apex `A` records and the `www` `CNAME` listed above. Keep every
    record on DNS only (the proxy must be disabled).
 4. In GitHub, open **Settings > Pages** for `sksenthilmk11/domain`.
-5. Set the custom domain to `sksenthilmk11.online` and complete verification.
+5. Set the custom domain to `www.sksenthilmk11.online` and complete verification.
 6. Enable **Enforce HTTPS** after GitHub has issued the certificate.
 7. Push to `main`; the Pages workflow deploys the static site automatically.
 
@@ -39,7 +39,7 @@ yet. Nameservers currently reference the registrar DNS service
 ```bash
 dig +short sksenthilmk11.online A
 dig +short www.sksenthilmk11.online CNAME
-curl -I https://sksenthilmk11.online
+curl -I https://www.sksenthilmk11.online
 ```
 
 ## Local preview
