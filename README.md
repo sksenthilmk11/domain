@@ -15,5 +15,77 @@ Create these DNS records in Cloudflare:
 | A | `@` | `185.199.111.153` | DNS only |
 | CNAME | `www` | `sksenthilmk11.github.io` | DNS only |
 
-Then enable HTTPS and add the custom domain in the GitHub Pages settings for
-the `sksenthilmk11/domain` repository.
+## HTTPS upgrade
+
+After DNS propagation:
+
+1. Activate `sksenthilmk11.online` as a zone in Cloudflare.
+2. In the domain registrar, point the domain nameservers to the two nameservers
+   assigned by Cloudflare.
+3. Add the four apex `A` records and the `www` `CNAME` listed above. Keep every
+   record on DNS only (the proxy must be disabled).
+4. In GitHub, open **Settings > Pages** for `sksenthilmk11/domain`.
+5. Set the custom domain to `sksenthilmk11.online` and complete verification.
+6. Enable **Enforce HTTPS** after GitHub has issued the certificate.
+7. Push to `main`; the Pages workflow deploys the static site automatically.
+
+HTTPS cannot be activated by repository files alone. Cloudflare DNS and GitHub
+Pages account settings require authenticated access.
+
+The current DNS response is `NXDOMAIN` because the domain has no apex records
+yet. Nameservers currently reference the registrar DNS service
+(`ns.trs-dns.com` and `trs-ops.tucows.com`). Confirm DNS propagation with:
+
+```bash
+dig +short sksenthilmk11.online A
+dig +short www.sksenthilmk11.online CNAME
+curl -I https://sksenthilmk11.online
+```
+
+## Local preview
+
+Install the notebook dependencies:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+Run the dependency-free website preview server:
+
+```bash
+python3 server.py --port 8001
+```
+
+Open `http://localhost:8001` to view the site.
+
+## Google Cloud Run deployment
+
+Build and deploy the static site as a container:
+
+```bash
+chmod +x deploy-cloud-run.sh
+./deploy-cloud-run.sh YOUR_PROJECT_ID
+```
+
+The script enables the required APIs, creates an Artifact Registry repository,
+builds the nginx container, and deploys it to Cloud Run in `us-central1`.
+
+## Google Cloud TPU VM
+
+Provision a TPU VM after configuring a Google Cloud project, billing, and TPU
+quota:
+
+```bash
+chmod +x create-tpu-vm.sh
+./create-tpu-vm.sh YOUR_PROJECT_ID
+```
+
+The default configuration is `v4-8` in `us-central1-b`. Override it with
+environment variables:
+
+```bash
+GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID \
+GOOGLE_CLOUD_ZONE=us-central1-b \
+TPU_ACCELERATOR_TYPE=v4-8 \
+./create-tpu-vm.sh
+```
