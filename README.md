@@ -15,6 +15,28 @@ Create these DNS records in Cloudflare:
 | A | `@` | `185.199.111.153` | DNS only |
 | CNAME | `www` | `sksenthilmk11.github.io` | DNS only |
 
+## Google Workspace email DNS
+
+For a Google Workspace account using `@sksenthilmk11.online`, add these DNS
+records after activating the Cloudflare zone:
+
+| Type | Name | Content | Priority | Proxy |
+|---|---|---|---:|---|
+| MX | `@` | `ASPMX.L.GOOGLE.COM` | `1` | DNS only |
+| MX | `@` | `ALT1.ASPMX.L.GOOGLE.COM` | `5` | DNS only |
+| MX | `@` | `ALT2.ASPMX.L.GOOGLE.COM` | `5` | DNS only |
+| MX | `@` | `ALT3.ASPMX.L.GOOGLE.COM` | `10` | DNS only |
+| MX | `@` | `ALT4.ASPMX.L.GOOGLE.COM` | `10` | DNS only |
+| TXT | `@` | `v=spf1 include:_spf.google.com ~all` | - | DNS only |
+| TXT | `_dmarc` | `v=DMARC1; p=none` | - | DNS only |
+
+Google Workspace also commonly assigns a domain-verification TXT record in
+the Admin console. Add that exact record when Google provides it.
+
+`sksenthilmk11@gmail.com` is a personal Gmail account and does not, by itself,
+create `@sksenthilmk11.online` mailboxes. Use Google Workspace to create
+custom-domain addresses or configure Cloudflare Email Routing for forwarding.
+
 ## HTTPS upgrade
 
 After DNS propagation:
